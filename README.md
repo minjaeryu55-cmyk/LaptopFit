@@ -6,7 +6,9 @@ Live website: https://chaaawin.github.io/LaptopFit/
 
 ## Project
 
-`index.html` contains the complete website: responsive CSS, inline SVG illustrations, the six-question questionnaire, and JavaScript recommendation rules. There are no dependencies, external assets, backend, database, ads, or tracking.
+`index.html` contains the complete website: responsive CSS, inline SVG illustrations, the six-question questionnaire, and JavaScript recommendation rules. The only other files are two self-hosted fonts in `fonts/` (Geist and Bricolage Grotesque, SIL Open Font License, licence texts alongside). There are no dependencies, third-party requests, backend, database, ads, or tracking.
+
+The look is a dark glass style: translucent panels over three soft pools of light, with one colour spectrum (the keyboard light of a gaming laptop) marking progress and the selected answer. Motion is limited to short transitions and is switched off for visitors who prefer reduced motion.
 
 The questionnaire compares MacBooks and Windows gaming laptops using software requirements, gaming compatibility, daily routine, budget, and priorities. It flags conflicting requirements, CUDA needs, operating-system restrictions, and unconfirmed compatibility. Results are guidance, not a guarantee or a specific model recommendation; prices are not checked live.
 
