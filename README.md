@@ -2,7 +2,7 @@
 
 A student laptop decision guide for **Group 5, GUI Design and Web Optimization, Week 8 — Testable Prototype**, University of Europe for Applied Sciences.
 
-Live website: https://chaaawin.github.io/LaptopFit/
+Live website: https://minjaeryu55-cmyk.github.io/LaptopFit/
 
 ## Project
 
