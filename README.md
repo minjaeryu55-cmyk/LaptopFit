@@ -6,13 +6,13 @@ Live website: https://minjaeryu55-cmyk.github.io/LaptopFit/
 
 ## Project
 
-`index.html` contains the complete website: responsive CSS, inline SVG illustrations, the six-question questionnaire, and JavaScript recommendation rules. The only other files are two self-hosted fonts in `fonts/` (Geist and Bricolage Grotesque, SIL Open Font License, licence texts alongside). There are no dependencies, third-party requests, backend, database, ads, or tracking.
+`index.html` contains the complete website: responsive CSS, inline SVG illustrations, a questionnaire of up to twelve questions, and JavaScript recommendation rules. The only other files are two self-hosted fonts in `fonts/` (Geist and Bricolage Grotesque, SIL Open Font License, licence texts alongside). There are no dependencies, third-party requests, backend, database, ads, or tracking.
 
-The look is a dark glass style: translucent panels over three soft pools of light, with one colour spectrum (the keyboard light of a gaming laptop) marking progress and the selected answer. Motion is limited to short transitions and is switched off for visitors who prefer reduced motion.
+The look is a dark glass style: translucent panels over soft pools of light, with one colour spectrum (the keyboard light of a gaming laptop) marking progress and the selected answer. The landing page shows the laptop types in a draggable WebGL card carousel, with previous and next buttons, a text list for screen readers, and a static illustration where WebGL is not available. Motion is switched off for visitors who prefer reduced motion.
 
-The questionnaire compares MacBooks and Windows gaming laptops using software requirements, gaming compatibility, daily routine, budget, and priorities. It flags conflicting requirements, CUDA needs, operating-system restrictions, and unconfirmed compatibility. Results are guidance, not a guarantee or a specific model recommendation; prices are not checked live.
+Version 2 recommends one of 14 laptop types, from a Chromebook and a budget Windows laptop to MacBook Neo, Air and Pro, four kinds of gaming laptop and a creator laptop. It uses software requirements, gaming needs, daily routine, screen size, workload, storage, how long the laptop should last, preferred system, budget and priorities. Each result names a memory, storage and graphics configuration, an estimated price with a label for how it fits the budget, two alternatives, and links to compare current prices. It flags conflicting requirements, CUDA needs, operating-system restrictions, and unconfirmed compatibility. Results are guidance, not a guarantee; the prices are rough estimates from December 2026 and are not checked live.
 
-Answers are held only in page memory and are cleared on refresh or by **Start over**. **Edit my answers** and **Back** retain selections during the current visit.
+Answers are kept in the browser tab (`sessionStorage`), so they survive a reload and the browser Back button moves between questions. **Start over** clears them. Every answer on the result page has a **Change** button that returns straight to the result.
 
 ## Run locally
 

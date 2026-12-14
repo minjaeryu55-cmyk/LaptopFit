@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07080d"><meta name="color-scheme" content="dark">
 <title>LaptopFit — Find what fits your life</title>
-<meta name="description" content="MacBook or gaming laptop? Six questions about your courses, budget and daily routine, and an honest comparison of both options.">
+<meta name="description" content="Chromebook, MacBook Air or Pro, thin Windows laptop or gaming machine? Answer a few questions about your courses, budget and daily routine and get a matching laptop type and configuration.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f3f5fa'/%3E%3Cg fill='none' stroke='%230b0d14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate(5.5 5.5) scale(.875)'%3E%3Crect x='4' y='4' width='16' height='12' rx='2'/%3E%3Cpath d='M2 19h20M9 10l2 2 4-4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage-grotesque-600-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -183,35 +183,419 @@ html{scroll-padding-top:80px}
 .result .actions button{flex:1}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hint{min-height:20px;margin-top:12px;font-size:14px;color:var(--warn)}
+.pick{margin-top:24px}
+.pick .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.sub{font:600 24px/1.2 var(--display);letter-spacing:-.015em;margin-top:40px}
+.comparison .choice h3{font:600 22px/1.2 var(--display);letter-spacing:-.015em;color:var(--t)}
+.choice h4{font-size:14px;font-weight:500;color:var(--acc-t)}
+.comparison .choice .desc{min-height:0}
+.diff{margin-top:12px;font-size:14px;color:var(--t3)}
+.missing{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;margin-top:12px;font-size:14px;color:#ffb3b3}
+.missing .ico{margin-top:2px}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;margin-top:12px}
+.specline{margin-top:10px;font-size:15px;line-height:1.5;color:var(--t)}
+.comparison:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:24px}
+.spec div{min-width:0}
+.spec dt{font-size:13px;color:var(--t3)}
+.spec dd{margin:2px 0 0;font-size:15px;font-weight:500;line-height:1.4}
+.spec small{display:block;font-size:13px;font-weight:400;color:var(--t3)}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:20px}
+.price strong{font:600 22px/1.2 var(--display);letter-spacing:-.01em}
+.badge{display:inline-flex;align-items:center;min-height:26px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;background:rgba(95,224,160,.12);color:var(--acc-t);box-shadow:inset 0 0 0 1px rgba(95,224,160,.3)}
+.badge.warn{background:rgba(255,194,77,.12);color:#ffd58a;box-shadow:inset 0 0 0 1px rgba(255,194,77,.3)}
+.badge.over,.badge.no{background:rgba(255,120,120,.12);color:#ffb3b3;box-shadow:inset 0 0 0 1px rgba(255,120,120,.3)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.choice .links li{display:block;margin:0}
+.buy{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--row);box-shadow:inset 0 0 0 1px var(--line);color:var(--t);font-size:14px;font-weight:500;text-decoration:none;transition:background-color .15s var(--ease)}
+.buy:hover{background:var(--row-h);box-shadow:inset 0 0 0 1px var(--line-2)}
+.buy:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.buy .ico{width:14px;height:14px;color:var(--t3)}
+.prices{margin-top:16px!important}
+.types ul{border-top:1px solid var(--line);padding:4px 0 12px}
+.types li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.types li:last-child{border-bottom:0}
+.types li>span:first-child{min-width:0}
+.types strong{display:block;font-weight:500}
+.types small{display:block;font-size:13px;color:var(--t3)}
+.summary dd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.change{flex:none;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--row);box-shadow:inset 0 0 0 1px var(--line);color:var(--t);font-size:13px;font-weight:500}
+.change:hover{background:var(--row-h)}
+@media(max-width:760px){.pick .cols{grid-template-columns:1fr}.sub{margin-top:32px;font-size:22px}.spec{grid-template-columns:1fr 1fr}.comparison{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -16px 0;padding:4px 16px 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.comparison .choice{flex:0 0 86%;scroll-snap-align:center}.buy{min-height:48px}.change{min-height:44px}.types li{align-items:flex-start;flex-direction:column;gap:6px}}
+.hero-visual.has-car{overflow:hidden}
+.car{height:300px;margin:12px -24px 0}
+.car canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.car canvas:active{cursor:grabbing}
+.car-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;margin-top:4px}
+.car-btn{width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;color:var(--t)}
+.car-cap{text-align:center;min-height:44px}
+.car-cap strong{display:block;font-size:15px;font-weight:500;line-height:1.35}
+.car-cap span{display:block;font-size:13px;color:var(--t3)}
+.has-car .visual-foot{margin-top:20px}
+@media(max-width:760px){.car{height:250px;margin:8px -16px 0}}
+/* v2: glassier surfaces. Brighter rims and reflections over a smoked tint, so text keeps its contrast. */
+:root{--t3:#c0c6d6;--t2:#cdd2de;--acc-t:#8ff0c4;--line:rgba(255,255,255,.14);--line-2:rgba(255,255,255,.28)}
+.fx i{opacity:.55;filter:blur(72px);animation:drift 22s ease-in-out infinite alternate}
+.fx i:nth-child(2){opacity:.4;animation-duration:28s;animation-direction:alternate-reverse}
+.fx i:nth-child(3){opacity:.42;animation-duration:34s}
+.fx::before{content:"";position:absolute;width:30vmax;aspect-ratio:1;border-radius:50%;right:10%;bottom:-8vmax;background:#19e6c1;opacity:.18;filter:blur(90px)}
+@keyframes drift{to{transform:translate3d(4vmax,3vmax,0) scale(1.08)}}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 36%,rgba(255,255,255,.03) 64%,rgba(255,255,255,.1)),rgba(12,14,24,.40);-webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 32px rgba(255,255,255,.04),0 30px 60px -30px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.28)}
+.glass::before{background:radial-gradient(520px circle at var(--mx,18%) var(--my,0%),rgba(255,255,255,.15),transparent 60%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.055) 42%,rgba(255,255,255,.012) 50%,transparent 58%)}
+.glass::after{background:linear-gradient(140deg,rgba(255,255,255,.78),rgba(255,255,255,.12) 26%,rgba(255,255,255,.06) 66%,rgba(255,255,255,.46))}
+.brand svg{background:linear-gradient(160deg,#fff,#cdd6ea);box-shadow:inset 0 1px 0 #fff,0 4px 12px -4px rgba(0,0,0,.6)}
+.primary{background:linear-gradient(180deg,#fff,#dde4f2);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(120,140,190,.35),0 12px 30px -12px rgba(140,170,255,.6),0 2px 6px rgba(0,0,0,.4)}
+.primary:hover{background:linear-gradient(180deg,#fff,#eef2fa)}
+.primary:disabled{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));color:var(--t3);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.08)}
+.secondary,.buy,.change,.or,.car-btn{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.13),0 8px 20px -12px rgba(0,0,0,.7)}
+.secondary:hover,.buy:hover,.change:hover,.car-btn:hover{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 0 0 1px rgba(255,255,255,.24),0 8px 20px -12px rgba(0,0,0,.7)}
+.option{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.option:hover{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.05))}
+.option:has(input:checked){border-color:transparent;background:linear-gradient(180deg,#1c2433,#121722) padding-box,var(--rgb) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 32px -14px rgba(90,174,255,.6)}
+.choice-icon{background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.14),0 8px 18px -10px rgba(0,0,0,.7)}
+.badge{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(95,224,160,.32)}
+.badge.warn{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,194,77,.32)}
+.badge.over,.badge.no{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,120,120,.32)}
+.notice{background:linear-gradient(135deg,rgba(255,194,77,.16),rgba(255,194,77,.06)),rgba(20,14,4,.4);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,236,190,.3),0 24px 48px -30px rgba(0,0,0,.8)}
+.track i{height:5px;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.how article{border-top-color:var(--line-2)}
 </style>
 </head>
-<body><a class="skip" href="#app">Skip to content</a><div class="fx" id="fx" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap"><header class="top glass"><button class="brand" id="home" type="button" aria-label="LaptopFit home" translate="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 19h20M9 10l2 2 4-4"/></svg>LaptopFit</button><span class="tag">Student decision guide</span></header><main id="app" class="main" tabindex="-1"></main><footer class="footer"><span>Group 5 · GUI Design &amp; Web Optimization</span><span>Week 8 · Testable prototype · No ads or tracking</span></footer></div><noscript><div class="noscript">Please enable JavaScript to use the questionnaire.</div></noscript>
+<body><a class="skip" href="#app">Skip to content</a><div class="fx" id="fx" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap"><header class="top glass"><button class="brand" id="home" type="button" aria-label="LaptopFit home" translate="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 19h20M9 10l2 2 4-4"/></svg>LaptopFit</button><span class="tag">Student decision guide</span></header><main id="app" class="main" tabindex="-1"></main><footer class="footer"><span>Group 5 · GUI Design &amp; Web Optimization</span><span>Prototype v2 · Rule-based · No ads or tracking</span></footer></div><noscript><div class="noscript">Please enable JavaScript to use the questionnaire.</div></noscript>
 <script>
 'use strict';
+/*LOGIC*/
 const questions=[
- {title:'What do you use your laptop for?',help:'Choose the main thing you need it to do. We will ask about games separately.',options:[['study','General study & office work','Documents, slides, browsing and online classes'],['code','Programming & development','Coding, web development and general software projects'],['gpu','AI, engineering or 3D work','Machine learning, simulations, CAD or rendering'],['creative','Creative or professional work','Photo editing, video, design or client work']]},
- {title:'What software must run for your studies or work?',help:'Select all that apply. If you have not checked, choose “Not sure yet”. This matters more than brand preference.',multi:true,options:[['cuda','Local NVIDIA CUDA required','Your course or work explicitly needs CUDA on your own laptop'],['windows','Windows-only application required','It must run locally on Windows, with no approved alternative'],['mac','macOS-only application required','For example, required native macOS development tools'],['cross','Only cross-platform or browser tools','You have checked the tools you need support both systems'],['unknown','Not sure yet','I still need to check my module or software requirements']]},
- {title:'How important is PC gaming to you?',help:'Think about the games you actually want to play on this laptop.',options:[['none','I do not play PC games',''],['casual','Occasional gaming; flexible about titles',''],['both','Regular gaming; my games support both systems',''],['windows','I need games that only support Windows',''],['unknown','I game regularly, but have not checked compatibility','']]},
- {title:'What does your usual day look like?',help:'Consider your commute, campus and access to a power socket.',options:[['mobile','Carry it every day; often away from a socket',''],['mixed','Split my time between home and campus',''],['desk','Mostly work at a desk with power available','']]},
- {title:'What is your maximum budget?',help:'Include the cost of the laptop and any essential software or accessories. We do not use live prices.',options:[['low','Under €800',''],['mid','€800–€1,199',''],['high','€1,200–€1,799',''],['premium','€1,800 or more',''],['unknown','I have not set a budget yet','']]},
- {title:'What matters most to you?',help:'Choose your biggest priority after your required software and games.',options:[['battery','Battery life & portability',''],['performance','Gaming & graphics performance',''],['ecosystem','Apple ecosystem & workflow',''],['value','Value for money',''],['balanced','A balance of everything','']]}
+ {id:'use',title:'What will you mainly use the laptop for?',help:'Choose the most demanding thing you need it to do. We will ask about games separately.',options:[['study','General study & office work','Documents, slides, browsing and online classes'],['code','Programming & development','Coding, web development and general software projects'],['ai','Data science, AI or machine learning','Notebooks, large datasets, training or running models'],['eng','Engineering, CAD or 3D','Simulations, CAD, modelling or rendering'],['design','Design, photo or music','Photo editing, illustration, layout or audio work'],['video','Video editing & motion','Editing, colour grading or animation']]},
+ {id:'sw',title:'What software must run for your studies or work?',help:'Select all that apply. If you have not checked, choose “Not sure yet”. This matters more than brand preference.',multi:true,exclusive:['cross','unknown'],options:[['cuda','Local NVIDIA CUDA required','Your course or work explicitly needs CUDA on your own laptop'],['windows','Windows-only application required','It must run locally on Windows, with no approved alternative'],['mac','macOS-only application required','For example, required native macOS development tools'],['cross','Only cross-platform or browser tools','You have checked the tools you need support both systems'],['unknown','Not sure yet','I still need to check my module or software requirements']]},
+ {id:'game',title:'How important is PC gaming to you?',help:'Think about the games you actually want to play on this laptop.',options:[['none','I do not play PC games',''],['casual','Occasional gaming; flexible about titles',''],['both','Regular gaming; my games support both systems',''],['windows','I need games that only support Windows',''],['unknown','I game regularly, but have not checked compatibility','']]},
+ {id:'level',when:a=>!!a.game&&a.game!=='none',title:'What kind of games do you want to run?',help:'This decides how strong the graphics card needs to be.',options:[['light','Lighter or older games','Indie, esports or older titles; lower settings are fine'],['aaa','New big-budget games at good settings','Recent releases at Full HD with medium to high settings'],['max','New games at the highest settings','High refresh rates, ray tracing or resolutions above Full HD']]},
+ {id:'day',title:'What does your usual day look like?',help:'Consider your commute, campus and access to a power socket.',options:[['mobile','Carry it every day; often away from a socket',''],['mixed','Split my time between home and campus',''],['desk','Mostly work at a desk with power available','']]},
+ {id:'screen',title:'What screen size do you prefer?',help:'A larger screen is easier to work on; a smaller one is lighter to carry.',options:[['compact','Compact: 13 to 14 inches',''],['large','Large: 15 to 16 inches',''],['either','No preference','']]},
+ {id:'load',title:'How heavy is your typical workload?',help:'This decides how much memory (RAM) you need.',options:[['light','Light','A few browser tabs, documents and video calls'],['medium','Medium','Many tabs and several apps open at once, or a code editor'],['heavy','Heavy','Virtual machines, large datasets, big projects or long video timelines']]},
+ {id:'store',title:'How much do you keep on the laptop itself?',help:'This decides how much storage you need.',options:[['cloud','Very little','Mostly cloud storage and streaming'],['some','A moderate amount','Documents, photos and a handful of apps or games'],['lots','A lot','Large game libraries, video footage or datasets']]},
+ {id:'keep',title:'How long should this laptop last?',help:'A longer life is a reason to buy more memory and storage up front.',options:[['short','About 2 to 3 years',''],['mid','About 4 to 5 years',''],['long','As long as possible','']]},
+ {id:'os',title:'Which system do you prefer?',help:'Required software still comes first; this only tips the balance between otherwise similar options.',options:[['mac','macOS','I use an iPhone or iPad, or I am used to a Mac'],['windows','Windows','I am used to Windows or want the widest choice of models'],['none','No preference','']]},
+ {id:'budget',title:'What is your maximum budget?',help:'Include the laptop and any essential software or accessories. The prices we show later are indicative, not live.',options:[['b1','Under €500',''],['b2','€500–€799',''],['b3','€800–€1,199',''],['b4','€1,200–€1,799',''],['b5','€1,800–€2,499',''],['b6','€2,500 or more',''],['unknown','I have not set a budget yet','']]},
+ {id:'prio',title:'What matters most to you?',help:'Choose your biggest priority after your required software and games.',options:[['battery','Battery life & portability',''],['performance','Performance',''],['value','The lowest price that does the job',''],['display','Screen & build quality',''],['balanced','A balance of everything','']]}
 ];
+const CAPS={b1:500,b2:800,b3:1200,b4:1800,b5:2500,b6:Infinity};
+const QB={b1:0,b2:0,b3:.2,b4:.5,b5:.8,b6:1,unknown:.3};
+const OS={macos:'macOS',windows:'Windows',chromeos:'ChromeOS'};
+const NOCUDA='No NVIDIA CUDA; some Windows-only tools and games will not run.';
+const NOUP='Memory and storage cannot be upgraded after purchase.';
+/* Indicative starting prices in euro for the base configuration (rough December 2026 estimates, not live prices). */
+const catalogue=[
+ {id:'chromebook',name:'Chromebook',group:'Budget',os:'chromeos',gpu:0,nv:false,port:4,batt:4,perf:1,disp:2,sizes:['compact','large'],ram:{8:0},st:{128:0,256:50},base:350,gfx:'Integrated graphics',q:'Chromebook',gq:'Chromebook',desc:'Low-cost laptop running ChromeOS for web-based study.',get:['The lowest price of any laptop type.','Light and simple, usually with long battery life.'],lose:['Runs web and Android apps only; no Windows or macOS programs.','Little memory and storage, so it suits light work only.']},
+ {id:'budget',name:'Budget Windows laptop',group:'Budget',os:'windows',gpu:0,nv:false,port:2,batt:2,perf:2,disp:2,sizes:['compact','large'],ram:{8:0,16:100},st:{256:0,512:50,1000:120},base:500,gfx:'Integrated graphics',q:'Windows laptop',gq:'Notebook Windows 11',desc:'Affordable Windows laptop for everyday study.',get:['Runs Windows software at a low price.','Memory and storage can often be upgraded later.'],lose:['Slower processor, dimmer screen and a plastic build on most models.','Battery life and weight are usually average.']},
+ {id:'light',name:'Thin-and-light Windows laptop',group:'Everyday',os:'windows',gpu:0,nv:false,port:5,batt:4,perf:3,disp:4,sizes:['compact','large'],ram:{16:0,32:250},st:{512:0,1000:100},base:950,gfx:'Integrated graphics',q:'thin and light Windows laptop',gq:'Ultrabook',desc:'Slim Windows laptop with long battery life and no dedicated graphics card.',get:['Light to carry, with all-day battery life on many models.','Wide choice of brands, sizes and prices.'],lose:['Integrated graphics: fine for light games, not for demanding ones or CUDA.','Memory is soldered on many slim models, so choose enough at purchase.']},
+ {id:'neo',name:'MacBook Neo',group:'MacBook',os:'macos',gpu:0,nv:false,port:5,batt:5,perf:2,disp:3,sizes:['compact'],size:'13 inches',ram:{8:0},st:{256:0,512:100},base:700,gfx:'Integrated Apple graphics',q:'MacBook Neo',gq:'MacBook Neo',apple:['MacBook Neo','https://www.apple.com/macbook-neo/'],desc:'Apple’s lowest-priced MacBook, sold with 8 GB of memory.',get:['macOS and Apple device integration at the lowest MacBook price.','Light and quiet, with long battery life.'],lose:['8 GB of memory only, with no upgrade option.','Not suited to heavy multitasking, large projects or demanding games.']},
+ {id:'mba13',name:'MacBook Air 13-inch',group:'MacBook',os:'macos',gpu:1,nv:false,port:5,batt:5,perf:3,disp:4,sizes:['compact'],size:'13.6 inches',ram:{16:0,24:250,32:500},st:{512:0,1000:250},base:1300,gfx:'Integrated Apple graphics',q:'MacBook Air 13',gq:'MacBook Air 13',apple:['MacBook Air','https://www.apple.com/macbook-air/'],desc:'Thin, fanless 13-inch MacBook for study and everyday work.',get:['Very light and silent, with long battery life.','Fast enough for study, coding and light creative work.'],lose:[NOCUDA,NOUP]},
+ {id:'mba15',name:'MacBook Air 15-inch',group:'MacBook',os:'macos',gpu:1,nv:false,port:4,batt:5,perf:3,disp:4,sizes:['large'],size:'15.3 inches',ram:{16:0,24:250,32:500},st:{512:0,1000:250},base:1600,gfx:'Integrated Apple graphics',q:'MacBook Air 15',gq:'MacBook Air 15',apple:['MacBook Air','https://www.apple.com/macbook-air/'],desc:'The MacBook Air with a larger 15-inch screen.',get:['A larger screen in a thin, silent laptop.','Long battery life.'],lose:[NOCUDA,NOUP]},
+ {id:'mbp14',name:'MacBook Pro 14-inch',group:'MacBook',os:'macos',gpu:1,nv:false,port:4,batt:5,perf:4,disp:5,sizes:['compact'],size:'14.2 inches',ram:{16:0,24:250,32:500},st:{1000:0,2000:500},base:2200,gfx:'Integrated Apple graphics',q:'MacBook Pro 14',gq:'MacBook Pro 14',apple:['MacBook Pro','https://www.apple.com/macbook-pro/'],desc:'MacBook Pro with a brighter screen, active cooling and more ports.',get:['Sustained performance for long exports, builds and large projects.','A bright, colour-accurate screen and long battery life.'],lose:['Costs clearly more than a MacBook Air.',NOCUDA,NOUP]},
+ {id:'mbp14p',name:'MacBook Pro 14-inch with Pro chip',group:'MacBook',os:'macos',gpu:2,nv:false,port:4,batt:5,perf:5,disp:5,sizes:['compact'],size:'14.2 inches',ram:{24:0,48:500},st:{1000:0,2000:500},base:2800,gfx:'Apple Pro-chip graphics',q:'MacBook Pro 14 Pro chip',gq:'MacBook Pro 14',apple:['MacBook Pro','https://www.apple.com/macbook-pro/'],desc:'MacBook Pro with a Pro-level chip for demanding professional work.',get:['Much more processor and graphics power for video, 3D and large projects.','More memory for heavy multitasking or local AI models.'],lose:['High price.',NOCUDA,NOUP]},
+ {id:'mbp16',name:'MacBook Pro 16-inch',group:'MacBook',os:'macos',gpu:2,nv:false,port:2,batt:5,perf:5,disp:5,sizes:['large'],size:'16.2 inches',ram:{24:0,48:500},st:{1000:0,2000:500},base:3300,gfx:'Apple Pro-chip or Max-chip graphics',q:'MacBook Pro 16',gq:'MacBook Pro 16',apple:['MacBook Pro','https://www.apple.com/macbook-pro/'],desc:'The largest MacBook Pro, for demanding work on a big screen.',get:['Large, bright screen with top MacBook performance.','Long battery life for a laptop of this power.'],lose:['Heavy and expensive.',NOCUDA,NOUP]},
+ {id:'gentry',name:'Entry gaming laptop',group:'Gaming',os:'windows',gpu:1,nv:true,port:2,batt:2,perf:3,disp:3,sizes:['large'],size:'15 to 16 inches',ram:{16:0,32:150},st:{512:0,1000:70},base:1000,gfx:'NVIDIA GeForce RTX 5050 class (about 8 GB of video memory)',q:'gaming laptop RTX 5050',gq:'Notebook RTX 5050',desc:'Windows laptop with an entry-level NVIDIA graphics card.',get:['Runs most games at Full HD with medium settings.','NVIDIA graphics, so local CUDA is possible.'],lose:['Heavier and louder, with short battery life away from a socket.','Entry-level graphics will age faster with new games.']},
+ {id:'gmid',name:'Mid-range gaming laptop',group:'Gaming',os:'windows',gpu:2,nv:true,port:2,batt:2,perf:4,disp:3,sizes:['large'],size:'15 to 16 inches',ram:{16:0,32:150},st:{1000:0,2000:150},base:1350,gfx:'NVIDIA GeForce RTX 5060 class (about 8 GB of video memory)',q:'gaming laptop RTX 5060',gq:'Notebook RTX 5060',desc:'Windows laptop with a mid-range NVIDIA graphics card.',get:['Runs new games at Full HD with high settings.','NVIDIA graphics for CUDA and GPU-accelerated work.'],lose:['Heavy, often 2 kg or more, with a large charger.','Short battery life; the fans are loud under load.']},
+ {id:'gslim',name:'Slim 14-inch gaming laptop',group:'Gaming',os:'windows',gpu:2,nv:true,port:4,batt:3,perf:4,disp:4,sizes:['compact'],size:'14 inches',ram:{16:0,32:200},st:{1000:0,2000:150},base:1800,gfx:'NVIDIA GeForce RTX 5060 class (about 8 GB of video memory)',q:'14 inch gaming laptop RTX 5060',gq:'Notebook RTX 5060',desc:'Compact 14-inch laptop with a mid-range NVIDIA graphics card.',get:['Gaming and CUDA performance in a bag-friendly size.','Better battery life and build than most gaming laptops.'],lose:['Costs more than a larger laptop with the same graphics card.','Runs warm and loud under load.']},
+ {id:'ghigh',name:'High-end gaming laptop',group:'Gaming',os:'windows',gpu:3,nv:true,port:1,batt:1,perf:5,disp:4,sizes:['large'],size:'16 to 18 inches',ram:{32:0,64:300},st:{1000:0,2000:150},base:2200,gfx:'NVIDIA GeForce RTX 5070 Ti class or better (12 GB or more of video memory)',q:'gaming laptop RTX 5070 Ti',gq:'Notebook RTX 5070 Ti',desc:'Large Windows laptop with a high-end NVIDIA graphics card.',get:['Runs new games at the highest settings and high refresh rates.','12 GB or more of video memory for larger AI models and 3D scenes.'],lose:['Very heavy, with very short battery life.','Expensive; much of the performance needs mains power.']},
+ {id:'creator',name:'Creator or workstation laptop',group:'Professional',os:'windows',gpu:3,nv:true,port:3,batt:3,perf:5,disp:5,sizes:['large'],size:'16 inches',ram:{32:0,64:300},st:{1000:0,2000:150},base:2600,gfx:'NVIDIA GeForce RTX 5070 Ti class or a professional RTX card (12 GB or more of video memory)',q:'creator laptop RTX 5070 Ti OLED',gq:'Notebook RTX 5070 Ti',desc:'Windows laptop with a colour-accurate screen and powerful graphics for professional work.',get:['Colour-accurate screen with a strong processor and NVIDIA graphics.','Suited to video, 3D, CAD and GPU-accelerated work.'],lose:['Expensive.','Heavier than a thin-and-light laptop, with average battery life.']}
+];
+const eur=n=>'€'+String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,',');
+const stLabel=g=>g>=1000?(g/1000)+' TB':g+' GB';
+const optLabel=(id,v)=>{const q=questions.find(q=>q.id===id);const o=q&&q.options.find(o=>o[0]===v);return o?o[1]:''};
+function activeQuestions(a){return questions.filter(q=>!q.when||q.when(a))}
+function needs(a){
+ const sw=a.sw||[];const cuda=sw.includes('cuda'),mac=sw.includes('mac'),win=sw.includes('windows')||a.game==='windows';
+ const gaming=!!a.game&&a.game!=='none';let gpu=0;
+ if(gaming){const c=a.game==='casual';gpu=({light:c?0:1,aaa:c?1:2,max:c?2:3})[a.level]||0}
+ if(cuda)gpu=Math.max(gpu,1);
+ let ram=({light:8,medium:16,heavy:32})[a.load]||8,ramWhy='for your '+(a.load||'light')+' workload';
+ if(a.use!=='study'&&ram<16){ram=16;ramWhy='the practical minimum for your main use'}
+ if(gpu>=1&&ram<16){ram=16;ramWhy='the practical minimum for gaming or GPU work'}
+ if(a.keep==='long'){if(ram<16){ram=16;ramWhy='so the laptop stays usable for longer'}else if(ram===16&&a.load==='medium'){ram=24;ramWhy='extra headroom so the laptop lasts longer'}}
+ let st=({cloud:256,some:512,lots:1000})[a.store]||256,stWhy=({cloud:'you keep very little on the laptop',some:'for a moderate amount of files and apps',lots:'for large files stored on the laptop'})[a.store]||'';
+ if((a.use==='ai'||a.use==='video')&&st<512){st=512;stWhy='the practical minimum for your main use'}
+ if(a.keep==='long'&&st<512){st=512;stWhy='so the laptop stays usable for longer'}
+ if(gpu===1&&gaming&&st<512){st=512;stWhy='games need the space'}
+ if(gpu>=2&&gaming&&st<1000){st=1000;stWhy='new games often need 100 GB or more each'}
+ const perf=Math.min(5,(({study:1,code:2,design:3,ai:3,eng:3,video:4})[a.use]||1)+(a.load==='heavy'?1:0));
+ return {cuda,mac,win,gaming,gpu,ram,ramWhy,st,stWhy,perf};
+}
+function pickOpt(map,need){const ks=Object.keys(map).map(Number).sort((x,y)=>x-y);const k=ks.find(k=>k>=need);return k===undefined?ks[ks.length-1]:k}
+function assess(p,n,a){
+ const miss=[];
+ if(n.mac&&p.os!=='macos')miss.push('Cannot run your required macOS-only application.');
+ if(n.win&&p.os!=='windows')miss.push('Cannot run your Windows-only software or games natively.');
+ if(n.cuda&&!p.nv)miss.push('No NVIDIA graphics card, so no local CUDA.');
+ const sw=miss.length;
+ if(n.cuda&&!p.nv){}else if(p.gpu<n.gpu)miss.push('Graphics too weak for the games you want to run.');
+ if(p.id==='chromebook'&&a.use!=='study')miss.push('Runs web and Android apps only, which is too limited for your main use.');
+ else if(n.perf-p.perf>=2)miss.push('Processor too slow for your main use and workload.');
+ const ram=pickOpt(p.ram,n.ram),st=pickOpt(p.st,n.st);
+ if(ram<n.ram)miss.push('Not available with '+n.ram+' GB of memory.');
+ if(st<n.st)miss.push('Not available with '+stLabel(n.st)+' of storage.');
+ const price=p.base+p.ram[ram]+p.st[st];
+ let s=0;
+ if(a.day==='mobile')s+=p.port*1.6+p.batt*1.4;else if(a.day==='mixed')s+=p.port*.8+p.batt*.7;else s+=p.perf*.3;
+ if(a.prio==='battery')s+=p.port+p.batt*1.2;else if(a.prio==='performance')s+=p.perf*1.5+p.gpu;else if(a.prio==='display')s+=p.disp*1.6;else if(a.prio==='balanced')s+=(p.port+p.batt+p.perf+p.disp)*.3;
+ if(a.screen&&a.screen!=='either'&&!p.sizes.includes(a.screen))s-=3;
+ if(a.os==='mac'&&p.os==='macos')s+=4;if(a.os==='windows'&&p.os==='windows')s+=3;
+ if(a.use==='code')s+=p.perf*.3+(p.os==='macos'?1:0);
+ if(a.use==='ai')s+=p.nv?p.gpu*1.5:(p.os==='macos'&&p.perf>=4?2:0);
+ if(a.use==='eng')s+=(p.os==='windows'?2:0)+(p.nv?2:0)+(p.id==='creator'?1:0);
+ if(a.use==='design')s+=p.disp;
+ if(a.use==='video')s+=p.disp*.6+p.perf*.8+(p.gpu>=1?1:0);
+ if(n.perf-p.perf===1)s-=4;
+ if(p.id==='chromebook'&&(a.sw||[]).includes('unknown'))s-=8;
+ if(n.gaming&&p.os==='windows')s+=1;
+ if(n.gaming&&n.gpu>=1&&p.group==='Gaming')s+=2;
+ if(p.perf-n.perf>=3&&n.gpu===0)s-=(p.perf-n.perf-2)*2;
+ if(a.game==='unknown'&&p.os!=='windows')s-=4;
+ const wantsGpu=a.use==='ai'||a.use==='eng'||a.use==='video'||a.prio==='performance';
+ if(p.nv&&p.gpu>n.gpu&&!wantsGpu)s-=(p.gpu-n.gpu)*1.5;
+ const cap=CAPS[a.budget];let status='none';
+ if(cap){if(price<=cap){status='within';s+=3}else if(price<=cap*1.1){status='stretch';s-=2+(price/cap-1)*25}else{status='over';s-=6+(price/cap-1)*25}}
+ s-=price/(a.prio==='value'?150:600);
+ s+=(p.perf+p.disp)*(a.prio==='value'?0:(QB[a.budget]===undefined?.3:QB[a.budget]));
+ return {p,ok:miss.length===0,sw,miss,ram,st,price,status,score:s};
+}
+function rank(list){return list.slice().sort((x,y)=>y.score-x.score||x.price-y.price)}
+function choose(ranked){
+ const out=ranked.slice(0,2);
+ const other=ranked.slice(2).find(x=>!out.some(o=>o.p.group===x.p.group));
+ if(other)out.push(other);else if(ranked[2])out.push(ranked[2]);
+ return out;
+}
+function evaluate(a){
+ const n=needs(a),sw=a.sw||[];
+ const all=catalogue.map(p=>assess(p,n,a));
+ const fit=rank(all.filter(x=>x.ok));
+ const uncertain=sw.includes('unknown')||a.game==='unknown';
+ const cap=CAPS[a.budget],budget=optLabel('budget',a.budget)||'Not set';
+ let picks,title,reasons=[],mode='fit';
+ if(n.mac&&(n.win||n.cuda)){
+  mode='conflict';
+  const w=rank(catalogue.map(p=>assess(p,Object.assign({},n,{mac:false}),a)).filter(x=>x.ok))[0];
+  const m=rank(catalogue.map(p=>assess(p,Object.assign({},n,{win:false,cuda:false}),a)).filter(x=>x.ok))[0]||rank(catalogue.filter(p=>p.os==='macos').map(p=>assess(p,Object.assign({},n,{win:false,cuda:false,gpu:0}),a)))[0];
+  picks=[w,m].filter(Boolean);if(w)w.role='Covers your Windows or CUDA needs';if(m)m.role='Covers your macOS needs';
+  title='Your requirements conflict';
+  reasons=['No single laptop reliably runs both your required macOS-only software and your Windows or CUDA workflow.','Check whether your university provides a lab, remote access or an approved alternative for one side, then choose the laptop for the other.'];
+ }else if(!fit.length){
+  mode='partial';
+  /* software requirements come first: only types that run the required software are offered */
+  const pool=all.filter(x=>x.sw===0).length?all.filter(x=>x.sw===0):all;
+  const least=Math.min.apply(null,pool.map(x=>x.miss.length));
+  picks=choose(rank(pool.filter(x=>x.miss.length===least).map(x=>{x.score-=6*Math.max(0,n.gpu-x.p.gpu);return x})));
+  picks.forEach((x,i)=>{x.role=i?'Alternative':'Closest match'});
+  title='No single laptop type covers everything you asked for';
+  reasons=['The closest types are shown below, together with what each one misses. Consider relaxing one requirement, for example game settings.'];
+ }else{
+  picks=choose(fit);const t=picks[0],p=t.p;
+  if(n.mac)reasons.push('It runs your required macOS-only application.');
+  if(n.cuda)reasons.push('It has the NVIDIA graphics card that local CUDA needs.');
+  if(n.win)reasons.push('It runs your Windows-only software or games.');
+  if(n.gaming&&n.gpu>=1&&!n.cuda)reasons.push('Its graphics match the games you want to run.');
+  if(a.day==='mobile'&&p.port>=4)reasons.push('It is light enough to carry every day and lasts away from a socket.');
+  if(a.day==='desk'&&p.port<=2)reasons.push('Its weight matters less because you mostly work at a desk.');
+  if(a.prio==='battery'&&p.batt>=4)reasons.push('Battery life and portability are your top priority.');
+  if(a.prio==='performance'&&p.perf>=4)reasons.push('It puts performance first, as you asked.');
+  if(a.prio==='display'&&p.disp>=4)reasons.push('It has the screen and build quality you prioritised.');
+  if(a.prio==='value')reasons.push('It keeps the price low while still covering your needs.');
+  if((a.os==='mac'&&p.os==='macos')||(a.os==='windows'&&p.os==='windows'))reasons.push('It runs the system you prefer.');
+  reasons=reasons.slice(0,4);
+  if(reasons.length<2)reasons.unshift('It covers your main use ('+optLabel('use',a.use).toLowerCase()+') with the memory and storage your answers call for.');
+  if(t.status==='over'){mode='over';title=p.name+' meets your needs, but costs more than your budget';reasons.unshift('The best-matching type that meets your requirements starts at about '+eur(t.price)+', above your limit ('+budget+').')}
+  else{title='Your best fit: '+p.name;
+   if(t.status==='within'&&cap!==Infinity)reasons.push('At about '+eur(t.price)+' in the recommended configuration, it is within your budget ('+budget+').');
+   if(t.status==='stretch')reasons.push('At about '+eur(t.price)+' it is slightly above your budget ('+budget+').');}
+  picks.forEach((x,i)=>{x.role=i?'Alternative':'Best fit'});
+ }
+ const top=picks[0];
+ const warnings=[];
+ if(mode==='over')warnings.push('The best-matching laptop type is above your budget. Consider a certified refurbished or previous-generation model, or use university computer labs for the most demanding work.');
+ if(n.cuda)warnings.push('Local CUDA requires a compatible NVIDIA GPU. Check how much video memory your course recommends; MacBooks cannot run NVIDIA CUDA.');
+ if(sw.includes('windows'))warnings.push('Your required Windows-only application must be verified on the exact Windows configuration. A MacBook is not a native Windows solution.');
+ if(n.mac)warnings.push('A required macOS-only application cannot run natively on a Windows laptop or Chromebook.');
+ if(a.game==='windows')warnings.push('You need Windows-only PC games. Verify the exact titles, anti-cheat support and system requirements before buying.');
+ if(sw.includes('unknown'))warnings.push('Your course software is unconfirmed. Ask your lecturer or check the module handbook before purchasing.');
+ if(a.game==='unknown')warnings.push('Check the exact games you play, including operating-system and anti-cheat support.');
+ if((a.use==='ai'||a.use==='eng')&&!n.cuda)warnings.push('GPU-intensive work does not automatically require CUDA. Verify the software backend and hardware requirements.');
+ if(a.use==='eng'&&!n.win&&!n.mac)warnings.push('Many CAD and engineering tools are Windows-only. Check your course software list before choosing a Mac.');
+ if(top&&top.ram===8)warnings.push('8 GB of memory is the minimum for light use. If you can afford 16 GB, the laptop will stay usable for longer.');
+ if(a.budget==='unknown')warnings.push('Set a maximum budget, including essential accessories and software.');
+ return {n,all,picks,title,reasons,warnings,uncertain,mode,budget,cap};
+}
+function diff(x,t){
+ const d=x.price-t.price,parts=[];
+ if(Math.abs(d)>=50)parts.push('about '+eur(Math.abs(d))+(d<0?' cheaper':' more expensive'));
+ if(x.p.os!==t.p.os)parts.push('runs '+OS[x.p.os]);
+ if(x.p.gpu>t.p.gpu&&x.p.nv)parts.push('stronger graphics');else if(x.p.gpu<t.p.gpu)parts.push('weaker graphics');
+ if(x.p.port-t.p.port>=2)parts.push('easier to carry');else if(t.p.port-x.p.port>=2)parts.push('heavier');
+ if(x.p.disp>t.p.disp)parts.push('better screen');
+ if(x.p.perf>t.p.perf&&x.p.gpu<=t.p.gpu)parts.push('faster processor');
+ return parts.length?'Compared with your best fit: '+parts.join(', ')+'.':'Very similar to your best fit.';
+}
+function links(x){
+ const e=encodeURIComponent(x.p.q+' '+x.ram+'GB '+stLabel(x.st).replace(' ',''));
+ const l=[['Google Shopping','https://www.google.com/search?tbm=shop&q='+e],['Amazon.de','https://www.amazon.de/s?k='+e],['Geizhals price comparison','https://geizhals.eu/?fs='+encodeURIComponent(x.p.gq)]];
+ if(x.p.apple)l.push(['Apple: '+x.p.apple[0],x.p.apple[1]]);
+ return l;
+}
+/*END-LOGIC*/
+
 const ico=(d,c='')=>`<svg class="ico${c?' '+c:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const I={fwd:ico('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>','fwd'),back:ico('<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'),check:ico('<path d="M20 6 9 17l-5-5"/>'),minus:ico('<path d="M5 12h14"/>'),down:ico('<path d="m6 9 6 6 6-6"/>'),note:ico('<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>'),laptop:ico('<path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/>'),game:ico('<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>')};
+const I={ext:ico('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'),fwd:ico('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>','fwd'),back:ico('<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'),check:ico('<path d="M20 6 9 17l-5-5"/>'),minus:ico('<path d="M5 12h14"/>'),down:ico('<path d="m6 9 6 6 6-6"/>'),note:ico('<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>'),laptop:ico('<path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/>'),game:ico('<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>')};
 const duo=`<svg viewBox="0 0 560 190" role="img" aria-label="Illustrations of a slim silver laptop and a dark gaming laptop"><defs><linearGradient id="alu" x2="0" y2="1"><stop stop-color="#eef1f0"/><stop offset="1" stop-color="#bcc6c3"/></linearGradient><linearGradient id="deck" x2="0" y2="1"><stop stop-color="#dfe4e2"/><stop offset="1" stop-color="#a3aeab"/></linearGradient><linearGradient id="day" x2="0" y2="1"><stop stop-color="#f4f7f4"/><stop offset="1" stop-color="#d5e0e4"/></linearGradient><linearGradient id="night" x2="0" y2="1"><stop stop-color="#0d1322"/><stop offset="1" stop-color="#27335a"/></linearGradient><linearGradient id="rgb" gradientUnits="userSpaceOnUse" x1="30" x2="202" spreadMethod="repeat"><stop stop-color="#ff6b6b"/><stop offset=".2" stop-color="#ffc24d"/><stop offset=".4" stop-color="#5fe0a0"/><stop offset=".6" stop-color="#5aaeff"/><stop offset=".8" stop-color="#b98cff"/><stop offset="1" stop-color="#ff6b6b"/></linearGradient><clipPath id="kbc"><rect x="30" y="148" width="172" height="2.6" rx="1.3"/></clipPath><filter id="soft" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="5"/></filter><clipPath id="mac"><rect x="24" y="8" width="184" height="114" rx="4"/></clipPath><clipPath id="pc"><rect x="20" y="7" width="192" height="114" rx="2"/></clipPath></defs><g transform="translate(24 32)"><ellipse cx="116" cy="146" rx="112" ry="6" fill="#000" opacity=".5" filter="url(#soft)"/><g class="lap"><rect x="16" width="200" height="134" rx="10" fill="url(#alu)"/><rect x="20" y="4" width="192" height="122" rx="7" fill="#161a20"/><g clip-path="url(#mac)"><rect x="24" y="8" width="184" height="114" fill="url(#day)"/><circle cx="172" cy="40" r="16" fill="#fff"/><path d="M24 100Q80 56 134 86T208 76V122H24Z" fill="#bfd2d6"/><path d="M24 114Q100 84 208 106V122H24Z" fill="#a3bcc2"/><rect x="38" y="28" width="94" height="78" rx="6" fill="#0b1020" opacity=".1"/><rect x="38" y="26" width="94" height="78" rx="6" fill="#fff"/><circle cx="47" cy="35" r="2.2" fill="#e5796b"/><circle cx="54.5" cy="35" r="2.2" fill="#e6b955"/><circle cx="62" cy="35" r="2.2" fill="#77bf73"/><rect x="47" y="47" width="46" height="5" rx="2.5" fill="#39465c"/><g fill="#d5dbe2"><rect x="47" y="60" width="76" height="3.5" rx="1.75"/><rect x="47" y="68" width="68" height="3.5" rx="1.75"/><rect x="47" y="76" width="73" height="3.5" rx="1.75"/><rect x="47" y="84" width="42" height="3.5" rx="1.75"/></g></g><path d="M102 4h28v5a3 3 0 0 1-3 3h-22a3 3 0 0 1-3-3Z" fill="#161a20"/><path d="M4 132H228a4 4 0 0 1 4 4q0 8-10 8H10q-10 0-10-8a4 4 0 0 1 4-4Z" fill="url(#deck)"/><path d="M5 132.6H227" stroke="#fff" stroke-opacity=".8"/><path d="M94 132h44q0 5-6 5h-32q-6 0-6-5Z" fill="#96a2a0"/></g></g><g transform="translate(304 20)"><ellipse cx="116" cy="158" rx="114" ry="6" fill="#000" opacity=".55" filter="url(#soft)"/><g class="lap"><path d="M22 0H210l8 8V140H14V8Z" fill="#20242d"/><path d="M22 .5H210l7.5 7.5" fill="none" stroke="#fff" stroke-opacity=".18"/><g clip-path="url(#pc)"><rect x="20" y="7" width="192" height="114" fill="url(#night)"/><circle cx="170" cy="34" r="9" fill="#e9eefc"/><path d="M20 98 62 50l26 30 22-18 34 36 24-22 44 40V121H20Z" fill="#1b2548"/><path d="M20 110 70 74l30 24 30-18 40 28 42-22V121H20Z" fill="#0c1124"/><path d="M116 56v12M110 62h12" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round"/><rect x="28" y="16" width="26" height="4" rx="2" fill="#fff" opacity=".28"/><rect x="28" y="108" width="52" height="4" rx="2" fill="#fff" opacity=".2"/><rect x="28" y="108" width="36" height="4" rx="2" fill="#5fe0a0"/></g><rect x="109" y="128" width="14" height="3" rx="1.5" fill="#3a4050"/><path d="M6 140H226l6 7v4q0 7-9 7H9q-9 0-9-7v-4Z" fill="#2a2f3a"/><path d="M7 140.6H225" stroke="#fff" stroke-opacity=".16"/><g clip-path="url(#kbc)"><rect class="kb" x="30" y="148" width="344" height="2.6" fill="url(#rgb)"/></g><path d="M11 153h9M212 153h9" stroke="#12151c" stroke-width="2" stroke-linecap="round"/></g></g></svg>`;
-let step=-1, answers={}, visitedResult=false;const app=document.getElementById('app');
+/* Hero carousel: the laptop types as a row of cards drawn in WebGL. Adapted from the team's Carousel v20 ("Fold" effect only).
+   The canvas is decoration plus a pointer surface; the caption and buttons beside it are real HTML. */
+const CAR=(()=>{
+ const TEX=512,LW=384,LH=512,CH=1.5,CW=CH*LW/LH,SPACING=1.42,FOCAL=2.75,MX=28,MY=36,SPRING=118,DAMP=19,FLICK=.9;
+ const VERT=`precision highp float;uniform float uFocal,uAspect,uOffset,uDrag,uTurn,uBend,uDepth;uniform vec2 uSize;attribute vec2 aUV;varying vec2 vUV;varying float vBend,vFacing;
+ vec4 project(vec3 p){float k=uFocal/max(.25,uFocal-p.z);return vec4(p.x*k/uAspect,p.y*k,0.,1.);}
+ void main(){vUV=aUV;vec2 l=(aUV-vec2(.5))*uSize;float waist=sin(aUV.y*3.14159265);float pull=uBend*abs(uOffset)*(.55+1.45*abs(uDrag));l.x-=sign(uOffset)*waist*pull;vBend=waist*pull;
+ float a=clamp(uOffset*uTurn+uDrag*.35,-2.6,2.6);float c=cos(a),s=sin(a);vec3 p=vec3(l.x*c,l.y,-l.x*s);vFacing=c;p.x+=uOffset;p.z-=abs(uOffset)*uDepth;gl_Position=project(p);}`;
+ const FRAG=`precision highp float;uniform sampler2D uTex;uniform float uAlpha,uRim,uHue;varying vec2 vUV;varying float vBend,vFacing;
+ vec3 hue(float h){vec3 k=fract(vec3(h)+vec3(0.,2./3.,1./3.))*6.-3.;return clamp(abs(k)-1.,0.,1.);}
+ void main(){vec4 col=texture2D(uTex,vUV);col.rgb*=mix(.72,1.,clamp(vFacing*.5+.5,0.,1.));float edge=min(vUV.x,1.-vUV.x);float rim=smoothstep(.075,0.,edge)*clamp(abs(vBend)*5.,0.,1.);
+ vec3 sp=hue(fract(uHue+vUV.y*.42+vBend*.6));col.rgb=mix(col.rgb,sp,rim*uRim);col.rgb+=sp*rim*uRim*.35;col.a*=uAlpha;gl_FragColor=col;}`;
+ const TONE={Budget:['#ff9a3c','#a82c52'],Everyday:['#19c6a0','#0a5568'],MacBook:['#a3aecb','#363d5c'],Gaming:['#8b3dff','#27125f'],Professional:['#2f7bff','#10235a']};
+ const FONT='"Bricolage Grotesque","Geist",system-ui,sans-serif',SANS='"Geist",system-ui,sans-serif';
+ function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+ function paint(p){
+  const cv=document.createElement('canvas');cv.width=cv.height=TEX;const c=cv.getContext('2d');c.scale(TEX/LW,TEX/LH);
+  rr(c,0,0,LW,LH,28);c.save();c.clip();
+  const t=TONE[p.group]||TONE.Everyday,g=c.createLinearGradient(0,0,LW*.35,LH);g.addColorStop(0,t[0]);g.addColorStop(1,t[1]);c.fillStyle=g;c.fillRect(0,0,LW,LH);
+  const glow=c.createRadialGradient(LW*.8,LH*.14,0,LW*.8,LH*.14,LW*.9);glow.addColorStop(0,'rgba(255,255,255,.32)');glow.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=glow;c.fillRect(0,0,LW,LH);
+  const foot=c.createLinearGradient(0,LH*.5,0,LH);foot.addColorStop(0,'rgba(0,0,0,0)');foot.addColorStop(1,'rgba(0,0,0,.34)');c.fillStyle=foot;c.fillRect(0,0,LW,LH);
+  c.textBaseline='alphabetic';c.fillStyle='rgba(255,255,255,.86)';c.font='500 25px '+SANS;c.fillText(p.group,32,56);
+  /* a small line drawing of a laptop; gaming types get the keyboard light */
+  c.strokeStyle='rgba(255,255,255,.92)';c.lineWidth=5;c.lineJoin='round';c.lineCap='round';rr(c,44,92,150,96,10);c.stroke();c.beginPath();c.moveTo(26,204);c.lineTo(212,204);c.stroke();
+  if(p.nv){const k=c.createLinearGradient(60,0,180,0);['#ff6b6b','#ffc24d','#5fe0a0','#5aaeff','#b98cff'].forEach((h,i)=>k.addColorStop(i/4,h));c.strokeStyle=k;c.beginPath();c.moveTo(62,218);c.lineTo(176,218);c.stroke()}
+  c.fillStyle='#fff';c.font='600 42px '+FONT;const words=p.name.split(' ');let line='',y=292;const lines=[];
+  for(const w of words){const next=line?line+' '+w:w;if(c.measureText(next).width>LW-64&&line){lines.push(line);line=w}else line=next}lines.push(line);
+  lines.slice(0,3).forEach(l=>{c.fillText(l,32,y);y+=46});
+  c.fillStyle='rgba(255,255,255,.8)';c.font='500 22px '+SANS;c.fillText('from about',32,LH-88);
+  c.fillStyle='#fff';c.font='600 58px '+FONT;c.fillText(eur(p.base),32,LH-34);
+  c.restore();c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=2;rr(c,1,1,LW-2,LH-2,27);c.stroke();return cv}
+ let canvas,gl,api;
+ function create(){
+  canvas=document.createElement('canvas');canvas.setAttribute('role','img');canvas.setAttribute('aria-label','The '+catalogue.length+' laptop types shown as a row of cards');
+  try{gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false})}catch(e){gl=null}
+  if(!gl)return null;
+  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
+  let prog;try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VERT));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link')}catch(e){return null}
+  const U={};['uFocal','uAspect','uOffset','uDrag','uTurn','uBend','uDepth','uSize','uTex','uAlpha','uRim','uHue'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));const aUV=gl.getAttribLocation(prog,'aUV');
+  const uv=new Float32Array((MX+1)*(MY+1)*2);let k=0;for(let y=0;y<=MY;y++)for(let x=0;x<=MX;x++){uv[k++]=x/MX;uv[k++]=1-y/MY}
+  const ix=new Uint16Array(MX*MY*6);k=0;for(let y=0;y<MY;y++)for(let x=0;x<MX;x++){const a=y*(MX+1)+x,b=a+1,c=a+MX+1,d=c+1;ix[k++]=a;ix[k++]=c;ix[k++]=b;ix[k++]=b;ix[k++]=c;ix[k++]=d}
+  const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);
+  let tex=null;const cards=catalogue,last=cards.length-1;
+  const load=()=>{tex=cards.map(p=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,paint(p));gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t});wake()};
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(load,load);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let pos=1,vel=0,dragging=false,drag=0,aim=null,aspect=1,fit=1,raf=0,time=0,lastT=0,index=1,running=false,onIndex=null;
+  const clamp=v=>Math.max(0,Math.min(last,v));
+  function resize(){const s=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth||1,h=canvas.clientHeight||1;const W=Math.round(w*s),H=Math.round(h*s);if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}aspect=W/H;fit=Math.min(1,Math.max(.6,aspect/1.6));gl.viewport(0,0,W,H)}
+  function frame(now){raf=0;const dt=lastT?Math.min((now-lastT)/1000,1/24):1/60;lastT=now;time+=dt;
+   const target=aim!==null?aim:clamp(Math.round(pos));
+   if(!dragging){vel+=(target-pos)*SPRING*dt;vel-=vel*Math.min(1,DAMP*dt);pos+=vel*dt;drag+=(0-drag)*Math.min(1,6*dt);if(aim!==null&&Math.abs(aim-pos)<.01&&Math.abs(vel)<.05)aim=null}
+   else drag+=(Math.max(-1,Math.min(1,vel*.55))-drag)*Math.min(1,14*dt);
+   const mid=clamp(Math.round(aim!==null?aim:pos));if(mid!==index){index=mid;if(onIndex)onIndex(index)}
+   draw();
+   if(running&&(dragging||Math.abs(vel)>.003||Math.abs(target-pos)>.0008||Math.abs(drag)>.003))raf=requestAnimationFrame(frame);else lastT=0}
+  function draw(){gl.clear(gl.COLOR_BUFFER_BIT);if(!tex)return;gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.enableVertexAttribArray(aUV);gl.vertexAttribPointer(aUV,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+   gl.uniform1f(U.uFocal,FOCAL);gl.uniform1f(U.uAspect,aspect);gl.uniform2f(U.uSize,CW*fit,CH*fit);gl.uniform1i(U.uTex,0);gl.activeTexture(gl.TEXTURE0);gl.uniform1f(U.uTurn,.62/fit);gl.uniform1f(U.uBend,.26*fit);gl.uniform1f(U.uDepth,.3*fit);gl.uniform1f(U.uRim,.85);gl.uniform1f(U.uHue,time*.06);gl.uniform1f(U.uDrag,drag);
+   cards.map((_,i)=>({i,o:(i-pos)*SPACING*fit})).sort((a,b)=>Math.abs(b.o)-Math.abs(a.o)).forEach(({i,o})=>{const fade=1-Math.min(1,Math.max(0,(Math.abs(o)/fit-2.1)/1.1));if(fade<=.01)return;gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.uniform1f(U.uOffset,o);gl.uniform1f(U.uAlpha,fade);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)})}
+  function wake(){if(running&&!raf)raf=requestAnimationFrame(frame)}
+  const px=()=>SPACING*fit*(canvas.clientHeight||1)/2;
+  const settle=()=>{if(calm){pos=clamp(Math.round(aim!==null?aim:pos));aim=null;vel=0;drag=0}};
+  const step=by=>{dragging=false;aim=clamp(Math.round(aim!==null?aim:pos)+by);drag=Math.max(-1,Math.min(1,drag+by*.5));settle();wake()};
+  /* the hand */
+  const d={id:null,x:0,t:0,v:0,moved:0};
+  canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;try{canvas.setPointerCapture(e.pointerId)}catch(_){}d.id=e.pointerId;d.x=e.clientX;d.t=performance.now();d.v=0;d.moved=0;dragging=true;vel=0;aim=null;wake()});
+  canvas.addEventListener('pointermove',e=>{if(d.id!==e.pointerId)return;const dx=e.clientX-d.x,now=performance.now(),dt=Math.max(1,now-d.t)/1000,c=dx/px();d.v=c/dt;d.x=e.clientX;d.t=now;d.moved+=Math.abs(dx);pos=Math.max(-.6,Math.min(last+.6,pos-c));vel=-c*60;wake()});
+  const up=e=>{if(d.id!==e.pointerId)return;d.id=null;dragging=false;
+   if(d.moved<6&&e.type==='pointerup'){const r=canvas.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;vel=0;if(f<.34)step(-1);else if(f>.66)step(1)}
+   else{vel=-Math.max(-6,Math.min(6,d.v))*FLICK;settle()}wake()};
+  canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+  canvas.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const c=e.deltaX/420;dragging=false;aim=null;pos=Math.max(-.6,Math.min(last+.6,pos+c));vel+=c*6;drag=Math.max(-1,Math.min(1,drag+c*2));settle();wake()},{passive:false});
+  canvas.addEventListener('webglcontextlost',e=>e.preventDefault());canvas.addEventListener('webglcontextrestored',()=>location.reload());
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(running){resize();lastT=0;wake()}}).observe(canvas);else addEventListener('resize',()=>{if(running){resize();wake()}},{passive:true});
+  return {step,get index(){return index},set onIndex(f){onIndex=f},start(){running=true;resize();wake()},stop(){running=false;if(raf){cancelAnimationFrame(raf);raf=0}lastT=0;dragging=false;d.id=null}};
+ }
+ return {
+  ready(){if(api===undefined)api=create();return !!api},
+  mount(slot,cb){if(!this.ready())return false;slot.appendChild(canvas);api.onIndex=cb;api.start();cb(api.index);return true},
+  unmount(){if(api)api.stop()},
+  step(by){if(api)api.step(by)}
+ };
+})();
+
+const KEY='laptopfit-v2';
+let view='home',answers={},checks={},editing=false;
+const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function go(n){step=n;render();window.scrollTo(0,0);const h=app.querySelector('h1,h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}}
-function reset(){answers={};visitedResult=false;go(-1)}
-document.getElementById('home').addEventListener('click',()=>go(-1));
-function ready(){const a=answers[step];return Array.isArray(a)?a.length>0:!!a}
-function render(){if(step<0){app.innerHTML=`<div class="hero"><div><span class="eyebrow">A better way to choose</span><h1>Find the laptop that <span class="key">fits</span> your life</h1><p class="lead">MacBook or gaming laptop? Start with your courses, your budget and the way you actually spend your day. Get an honest comparison, not a sales pitch.</p><button id="start" class="primary" type="button">${Object.keys(answers).length?'Continue my comparison':'Find my laptop fit'}${I.fwd}</button><p class="tiny">6 questions · About 3 minutes · No sign-up</p></div><div class="hero-visual glass"><div class="visual-head"><span>Two options</span><span>Your decision</span></div><div class="duo">${duo}<span class="or" aria-hidden="true">or</span></div><div class="duo-labels" aria-hidden="true"><span>MacBook</span><span>Gaming laptop</span></div><div class="visual-foot"><span>Study · Work · Play</span><span>Independent by design</span></div></div></div><div class="how"><article><span class="num">01 / Tell us</span><h2>Start with your needs</h2><p>Share what you study, which tools you need and how you use your laptop.</p></article><article><span class="num">02 / Compare</span><h2>See both sides</h2><p>Understand the practical benefits and sacrifices of each option.</p></article><article><span class="num">03 / Decide</span><h2>Buy with confidence</h2><p>Know what to verify before spending your money.</p></article></div>`;document.getElementById('start').onclick=()=>{const i=questions.findIndex((q,i)=>!answers[i]||(Array.isArray(answers[i])&&!answers[i].length));go(i===-1?questions.length:i)};return}
-if(step>=questions.length){renderResult();return}
-const q=questions[step];const selected=answers[step]|| (q.multi?[]:'');app.innerHTML=`<div class="quiz"><div class="progress-head"><span>Question ${step+1} of ${questions.length}</span><span>${Math.round((step+1)/questions.length*100)}%</span></div><div class="track" role="progressbar" aria-label="Question progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${step+1}">${questions.map((_,i)=>`<i${i<step?' class="on"':i===step?' class="on now"':''}></i>`).join('')}</div><div class="panel glass"><span class="eyebrow">Your laptop fit</span><h1 class="title" id="question">${esc(q.title)}</h1><p class="question-help" id="help">${esc(q.help)}</p><fieldset class="options" aria-labelledby="question" aria-describedby="help"><legend class="sr-only">${esc(q.title)}</legend>${q.options.map(([value,title,desc])=>`<label class="option"><input type="${q.multi?'checkbox':'radio'}" name="answer" value="${value}" ${q.multi?selected.includes(value)?'checked':'':selected===value?'checked':''}><span><strong>${esc(title)}</strong>${desc?`<small>${esc(desc)}</small>`:''}</span></label>`).join('')}</fieldset><div class="actions"><button class="secondary" id="back" type="button">${I.back}Back</button><button class="primary" id="next" type="button" ${ready()?'':'disabled'}>${step===questions.length-1?'See my comparison':'Continue'}${I.fwd}</button></div></div><p class="subtitle">Your answers stay in this browser session. No account or personal details are required.</p></div>`;
-app.querySelectorAll('input').forEach(input=>input.onchange=()=>{if(q.multi){let set=new Set(answers[step]||[]);if(input.checked){if(['unknown','cross'].includes(input.value))set.clear();else{set.delete('unknown');set.delete('cross')}set.add(input.value)}else set.delete(input.value);answers[step]=[...set];app.querySelectorAll('input').forEach(el=>el.checked=set.has(el.value))}else answers[step]=input.value;document.getElementById('next').disabled=!ready()});document.getElementById('back').onclick=()=>go(step-1);document.getElementById('next').onclick=()=>{if(ready())go(step+1)};}
-function evaluate(a){const sw=a[1]||[];const cuda=sw.includes('cuda'),win=sw.includes('windows')||a[2]==='windows',mac=sw.includes('mac');const pc=cuda||win;const uncertain=sw.includes('unknown')||a[2]==='unknown';let m=0,g=0;let mr=[],gr=[];if(a[3]==='mobile'){m+=3;mr.push('You carry your laptop every day and need battery life.')}if(a[3]==='mixed'){m++;mr.push('Portability matters on your campus days.')}if(a[2]==='both'||a[2]==='unknown'){g+=2;gr.push('Regular PC gaming makes graphics performance worth considering.')}if(a[0]==='gpu'){g+=2;gr.push('Your AI, engineering or 3D work may benefit from a dedicated GPU, depending on the software.')}if(a[5]==='battery'){m+=3;mr.push('Battery life and portability are your top priority.')}if(a[5]==='ecosystem'){m+=3;mr.push('Apple ecosystem integration is your top priority.')}if(a[5]==='performance'){g+=3;gr.push('Gaming and graphics performance are your top priority.')}if(a[5]==='value'){gr.push('Compare configurations for value; neither category always wins.')}let title,reason;if(pc&&mac){title='Your requirements conflict';reason='Neither category alone reliably meets both your required macOS and Windows/CUDA workflows. Check whether your university provides a lab, remote access or an approved alternative.'}else if(pc){title=cuda?'A Windows gaming laptop with NVIDIA graphics is the safer fit':'A Windows gaming laptop is the safer fit';reason='Your required software or games take priority over convenience. A compatible Windows configuration is the first thing to verify.'}else if(mac){title='A MacBook is the safer fit';reason='Your required macOS-only application takes priority over other preferences.'}else if(m>g){title='A MacBook may fit you better';reason=mr.join(' ')}else if(g>m){title='A gaming laptop may fit you better';reason=gr.join(' ')}else{title='Both laptop types are worth comparing';reason='Your answers do not clearly favour one category. Focus on the actual software, weight, battery life and price of configurations you can afford.'}const warnings=[];if(cuda)warnings.push('Local CUDA requires a compatible NVIDIA GPU. MacBooks cannot run NVIDIA CUDA natively; not every gaming laptop has an NVIDIA GPU.');if(sw.includes('windows'))warnings.push('Your required Windows-only application must be verified on the exact Windows configuration. A MacBook is not a native Windows solution.');if(mac)warnings.push('A required macOS-only application cannot run natively on a standard Windows gaming laptop.');if(a[2]==='windows')warnings.push('You need Windows-only PC games. Verify the exact titles, anti-cheat support and system requirements before buying.');if(sw.includes('unknown'))warnings.push('Your course software is unconfirmed. Ask your lecturer or check the module handbook before purchasing.');if(a[2]==='unknown')warnings.push('Check the exact games you play, including operating-system and anti-cheat support.');if(a[0]==='gpu'&&!cuda)warnings.push('GPU-intensive work does not automatically require CUDA. Verify the software backend and hardware requirements.');const budget=questions[4].options.find(o=>o[0]===a[4])?.[1]||'Not set';if(a[4]==='low')warnings.push('Your budget is limited. Consider refurbished options and verify the full cost; neither category is guaranteed to fit.');if(a[4]==='unknown')warnings.push('Set a maximum budget including essential accessories and software.');return {title,reason,warnings,budget,uncertain,pc,mac,cuda,mr,gr};}
-function renderResult(){visitedResult=true;const r=evaluate(answers);const mbGet=['Typically easy to carry, with strong battery life in everyday use.','Quiet operation in many everyday tasks and integration with Apple devices.'];const mbLose=['No native NVIDIA CUDA support; some Windows-only tools and games may not work.','Memory and storage cannot generally be upgraded after purchase on current Apple Silicon MacBooks.'];const winGet=['Broad Windows application and PC game support, subject to the exact title or tool.','Dedicated graphics on many models; NVIDIA-equipped models can support CUDA.'];const winLose=['Often heavier and louder, with shorter battery life away from a socket.','Peak gaming performance may require mains power; quality and portability vary by model.'];if(answers[3]==='mobile')winLose.push('Daily carrying and limited access to power may be a drawback for you.');if(answers[5]==='ecosystem')winLose.push('Less seamless integration with your Apple devices.');if(r.mac)winLose.unshift('Does not natively run your required macOS-only application.');if(r.cuda)mbLose.unshift('Cannot satisfy your local NVIDIA CUDA requirement.');if(answers[2]==='windows')mbLose.unshift('May not run the Windows-only games you need.');const list=(arr,icon)=>`<ul>${arr.map(x=>`<li>${icon}<span>${esc(x)}</span></li>`).join('')}</ul>`;app.innerHTML=`<div class="result"><div class="result-top"><div><span class="eyebrow">Your personal comparison${r.uncertain?' · Provisional':''}</span><h1 class="title">${esc(r.title)}</h1><p class="lead">${esc(r.reason)}</p></div></div>${r.warnings.length?`<div class="notice" role="note">${I.note}<div><strong>Things to check before you buy</strong><ul>${r.warnings.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:''}<div class="comparison"><article class="choice glass"><div class="choice-head"><span class="choice-icon">${I.laptop}</span><div><span class="label">Option 01</span><h2>MacBook</h2></div></div><p class="desc">Portable macOS laptop for study, work and compatible creative or technical tasks.</p><section><h3>What you get</h3>${list(mbGet,I.check)}</section><section class="lose"><h3>What you give up</h3>${list(mbLose,I.minus)}</section></article><article class="choice glass"><div class="choice-head"><span class="choice-icon">${I.game}</span><div><span class="label">Option 02</span><h2>Gaming laptop</h2></div></div><p class="desc">Performance-oriented Windows laptop for games and compatible technical workloads.</p><section><h3>What you get</h3>${list(winGet,I.check)}</section><section class="lose"><h3>What you give up</h3>${list(winLose,I.minus)}</section></article></div><section class="checklist glass"><h2>Before you decide</h2><p class="question-help">Your budget: <strong>${esc(r.budget)}</strong>. Prices and specifications vary by model; the prototype does not check live prices.</p><label><input type="checkbox" name="check-software"> I have checked my course software and games against the exact laptop configuration</label><label><input type="checkbox" name="check-routine"> I have compared weight, battery life and everyday performance for my routine</label><label><input type="checkbox" name="check-cost"> I have checked the full cost against my budget</label></section><details class="summary glass"><summary>Review your answers${I.down}</summary><dl>${questions.map((q,i)=>`<dt>${esc(q.title)}</dt><dd>${esc(q.options.filter(o=>Array.isArray(answers[i])?answers[i].includes(o[0]):answers[i]===o[0]).map(o=>o[1]).join('; '))}</dd>`).join('')}</dl></details><div class="actions"><button class="primary" id="edit" type="button">Edit my answers</button><button class="secondary" id="restart" type="button">Start over</button></div><p class="subtitle">This is a neutral, rule-based prototype, not a guarantee of compatibility or a model recommendation. Verify requirements with your university and software providers.</p></div>`;document.getElementById('edit').onclick=()=>go(0);document.getElementById('restart').onclick=reset;}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify({view,answers,checks}))}catch(e){}}
+function load(){try{const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s&&s.answers&&typeof s.answers==='object'){answers=s.answers;checks=s.checks||{};view=s.view||'home'}}catch(e){}}
+function answered(q){const v=answers[q.id];return Array.isArray(v)?v.length>0:!!v}
+function firstOpen(){const q=activeQuestions(answers).find(q=>!answered(q));return q?q.id:'result'}
+function normalise(){if(view==='home')return;if(view==='result'){view=firstOpen();return}if(!activeQuestions(answers).some(q=>q.id===view))view=firstOpen()}
+function show(){render();window.scrollTo(0,0);const h=app.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+function go(v,edit){view=v;editing=!!edit;normalise();if(view==='result'||view==='home')editing=false;save();try{history.pushState({view,editing},'')}catch(e){}show()}
+function reset(){answers={};checks={};go('home')}
+addEventListener('popstate',e=>{if(!e.state||!e.state.view)return;view=e.state.view;editing=!!e.state.editing;normalise();save();show()});
+document.getElementById('home').addEventListener('click',()=>go('home'));
+function renderHome(){
+ const started=Object.keys(answers).length>0,car=CAR.ready();
+ app.innerHTML=`<div class="hero"><div><span class="eyebrow">A better way to choose</span><h1>Find the laptop that <span class="key">fits</span> your life</h1><p class="lead">A Chromebook, a MacBook Air or Pro, a thin Windows laptop or a gaming machine? Start with your courses, your budget and the way you actually spend your day. Get a matching laptop type and configuration, not a sales pitch.</p><button id="start" class="primary" type="button">${started?'Continue where I left off':'Find my laptop fit'}${I.fwd}</button><p class="tiny">Up to 12 questions · About 4 minutes · No sign-up</p></div><div class="hero-visual glass${car?' has-car':''}"><div class="visual-head"><span>${catalogue.length} laptop types</span><span>${car?'Drag to browse':'Your decision'}</span></div>${car?`<div class="car" id="car"></div><div class="car-nav"><button class="car-btn" id="car-prev" type="button" aria-label="Previous laptop type">${I.back}</button><p class="car-cap" id="car-cap" aria-live="polite"></p><button class="car-btn" id="car-next" type="button" aria-label="Next laptop type">${I.fwd}</button></div><ul class="sr-only">${catalogue.map(p=>`<li>${esc(p.name)}, from about ${eur(p.base)}</li>`).join('')}</ul>`:`<div class="duo">${duo}<span class="or" aria-hidden="true">to</span></div><div class="duo-labels" aria-hidden="true"><span>From about ${eur(Math.min.apply(null,catalogue.map(p=>p.base)))}</span><span>Gaming &amp; pro laptops</span></div>`}<div class="visual-foot"><span>Study · Work · Play</span><span>Independent by design</span></div></div></div><div class="how"><article><span class="num">01 / Tell us</span><h2>Start with your needs</h2><p>Share what you study, which tools you need, your budget and how you use your laptop.</p></article><article><span class="num">02 / Compare</span><h2>See what fits</h2><p>Get a laptop type with the memory, storage and graphics you need, and what you give up.</p></article><article><span class="num">03 / Decide</span><h2>Buy with confidence</h2><p>Know what to verify, then follow the links to compare current prices.</p></article></div>`;
+ document.getElementById('start').onclick=()=>go(firstOpen());
+ if(car){const cap=document.getElementById('car-cap');CAR.mount(document.getElementById('car'),i=>{const p=catalogue[i];cap.innerHTML=`<strong>${esc(p.name)}</strong><span>from about ${eur(p.base)} · ${i+1} of ${catalogue.length}</span>`});document.getElementById('car-prev').onclick=()=>CAR.step(-1);document.getElementById('car-next').onclick=()=>CAR.step(1);document.querySelector('.car-nav').onkeydown=e=>{if(e.key==='ArrowLeft'){CAR.step(-1);e.preventDefault()}else if(e.key==='ArrowRight'){CAR.step(1);e.preventDefault()}}}
+}
+function renderQuestion(){
+ const qs=activeQuestions(answers),i=qs.findIndex(q=>q.id===view),q=qs[i];
+ const selected=answers[q.id]||(q.multi?[]:'');const last=i===qs.length-1;
+ app.innerHTML=`<div class="quiz"><div class="progress-head"><span>Question ${i+1} of ${qs.length}</span><span>${Math.round((i+1)/qs.length*100)}%</span></div><div class="track" role="progressbar" aria-label="Question progress" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${i+1}">${qs.map((_,k)=>`<i${k<i?' class="on"':k===i?' class="on now"':''}></i>`).join('')}</div><div class="panel glass"><span class="eyebrow">${editing?'Changing an answer':'Your laptop fit'}</span><h1 class="title" id="question">${esc(q.title)}</h1><p class="question-help" id="help">${esc(q.help)}</p><fieldset class="options" aria-labelledby="question" aria-describedby="help"><legend class="sr-only">${esc(q.title)}</legend>${q.options.map(([value,title,desc])=>`<label class="option"><input type="${q.multi?'checkbox':'radio'}" name="answer" value="${value}" ${q.multi?selected.includes(value)?'checked':'':selected===value?'checked':''}><span><strong>${esc(title)}</strong>${desc?`<small>${esc(desc)}</small>`:''}</span></label>`).join('')}</fieldset><p class="hint" id="hint" role="status" aria-live="polite"></p><div class="actions"><button class="secondary" id="back" type="button">${I.back}${editing?'Back to my result':'Back'}</button><button class="primary" id="next" type="button" ${answered(q)?'':'disabled'}>${editing?'Update my result':last?'See my result':'Continue'}${I.fwd}</button></div></div><p class="subtitle">Your answers are kept in this browser tab until you close it. No account or personal details are required.</p></div>`;
+ const hint=document.getElementById('hint'),name=v=>q.options.find(o=>o[0]===v)[1];
+ app.querySelectorAll('input').forEach(input=>input.onchange=()=>{
+  hint.textContent='';
+  if(q.multi){const set=new Set(answers[q.id]||[]),ex=q.exclusive||[];
+   if(input.checked){if(ex.includes(input.value)){if(set.size)hint.textContent=`“${name(input.value)}” replaces your other selections.`;set.clear()}else{const gone=ex.filter(v=>set.has(v));gone.forEach(v=>set.delete(v));if(gone.length)hint.textContent=`“${name(gone[0])}” was unticked because you chose a specific requirement.`}set.add(input.value)}else set.delete(input.value);
+   answers[q.id]=[...set];app.querySelectorAll('input').forEach(el=>el.checked=set.has(el.value))
+  }else answers[q.id]=input.value;
+  if(q.id==='game'&&answers.game==='none')delete answers.level;
+  save();document.getElementById('next').disabled=!answered(q)});
+ document.getElementById('back').onclick=()=>{if(editing)go('result');else go(i===0?'home':qs[i-1].id)};
+ document.getElementById('next').onclick=()=>{if(!answered(q))return;if(editing){go('result');return}const now=activeQuestions(answers),k=now.findIndex(x=>x.id===q.id);go(k===now.length-1?'result':now[k+1].id)};
+}
+const BADGE={within:['ok','Within your budget'],stretch:['warn','Slightly above your budget'],over:['over','Above your budget']};
+function sizeText(x){if(x.p.size)return x.p.size;return answers.screen==='large'?'15 to 16 inches':answers.screen==='compact'?'13 to 14 inches':'13 to 16 inches, your choice'}
+function specHtml(x,n,why){return `<dl class="spec"><div><dt>Memory</dt><dd>${x.ram} GB${why&&x.ram===n.ram?`<small>${esc(n.ramWhy)}</small>`:why&&x.ram>n.ram?'<small>the smallest option sold for this type</small>':''}</dd></div><div><dt>Storage</dt><dd>${stLabel(x.st)} SSD${why&&x.st===n.st?`<small>${esc(n.stWhy)}</small>`:why&&x.st>n.st?'<small>the smallest option sold for this type</small>':''}</dd></div><div><dt>Graphics</dt><dd>${esc(x.p.gfx)}</dd></div><div><dt>Screen</dt><dd>${esc(sizeText(x))}</dd></div><div><dt>System</dt><dd>${OS[x.p.os]}</dd></div></dl>`}
+function priceHtml(x){const b=BADGE[x.status];return `<p class="price"><strong>From about ${eur(x.price)}</strong>${b?`<span class="badge ${b[0]}">${b[1]}</span>`:''}</p>`}
+function linksHtml(x){return `<ul class="links">${links(x).map(([t,u])=>`<li><a class="buy" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}${I.ext}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join('')}</ul>`}
+const list=(arr,icon)=>`<ul>${arr.map(x=>`<li>${icon}<span>${esc(x)}</span></li>`).join('')}</ul>`;
+function cardHtml(x,r,main){
+ const p=x.p,lose=p.lose.slice();
+ if(main&&answers.day==='mobile'&&p.port<=2)lose.push('Daily carrying and limited access to power may be a drawback for you.');
+ if(main&&answers.os==='mac'&&p.os!=='macos')lose.push('Less seamless integration with your Apple devices.');
+ const h=main?'h2':'h3',sub=main?'h3':'h4';
+ return `<article class="choice glass${main?' pick':''}"><div class="choice-head"><span class="choice-icon">${p.group==='Gaming'?I.game:I.laptop}</span><div><span class="label">${esc(x.role||'Option')}</span><${h}>${esc(p.name)}</${h}></div></div><p class="desc">${esc(p.desc)}</p>${x.miss.length?`<p class="missing">${I.minus}<span>${esc(x.miss.join(' '))}</span></p>`:''}${!main&&r.mode!=='conflict'&&r.picks[0]!==x?`<p class="diff">${esc(diff(x,r.picks[0]))}</p>`:''}<section><${sub}>Recommended configuration</${sub}>${main?specHtml(x,r.n,true):`<p class="specline">${x.ram} GB memory · ${stLabel(x.st)} SSD · ${esc(x.p.gfx)} · ${esc(sizeText(x))} · ${OS[x.p.os]}</p>`}${priceHtml(x)}</section>${main?`<div class="cols"><section><${sub}>What you get</${sub}>${list(p.get,I.check)}</section><section class="lose"><${sub}>What you give up</${sub}>${list(lose,I.minus)}</section></div>`:''}<section><${sub}>Compare prices and buy</${sub}>${linksHtml(x)}</section></article>`;
+}
+function renderResult(){
+ const r=evaluate(answers),conflict=r.mode==='conflict';
+ const mains=conflict?[]:r.picks.slice(0,1),others=conflict?r.picks:r.picks.slice(1);
+ const fitCount=r.all.filter(x=>x.ok).length;
+ const qs=activeQuestions(answers);
+ const ans=q=>q.options.filter(o=>Array.isArray(answers[q.id])?answers[q.id].includes(o[0]):answers[q.id]===o[0]).map(o=>o[1]).join('; ');
+ app.innerHTML=`<div class="result"><div class="result-top"><div><span class="eyebrow">Your personal result${r.uncertain?' · Provisional':''}</span><h1 class="title">${esc(r.title)}</h1><p class="lead">${esc(r.reasons.join(' '))}</p></div></div>${r.warnings.length?`<div class="notice" role="note">${I.note}<div><strong>Things to check before you buy</strong><ul>${r.warnings.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:''}${mains.map(x=>cardHtml(x,r,true)).join('')}${others.length?`<h2 class="sub">${conflict?'One laptop for each side':'Also worth comparing'}</h2><div class="comparison" role="group" aria-label="${conflict?'One laptop for each side':'Alternatives'}" tabindex="0">${others.map(x=>cardHtml(x,r,false)).join('')}</div>`:''}<p class="subtitle prices">Prices are indicative starting points for the configuration shown (rough estimates, December 2026), not live prices. The links open independent search results in a new tab; LaptopFit has no affiliation with any shop and earns nothing from them.</p><details class="summary glass types"><summary>All ${catalogue.length} laptop types and how they fit you (${fitCount} meet your requirements)${I.down}</summary><ul>${rank(r.all.filter(x=>x.ok&&x.status!=='over')).concat(rank(r.all.filter(x=>x.ok&&x.status==='over')),r.all.filter(x=>!x.ok)).map(x=>`<li><span><strong>${esc(x.p.name)}</strong><small>${x.ok?`${x.ram} GB · ${stLabel(x.st)} · from about ${eur(x.price)}`:esc(x.miss.join(' '))}</small></span><span class="badge ${x.ok?(BADGE[x.status]||['ok'])[0]:'no'}">${x.ok?(BADGE[x.status]||['','Meets your requirements'])[1]:'Does not fit'}</span></li>`).join('')}</ul></details><section class="checklist glass"><h2>Before you decide</h2><p class="question-help">Your budget: <strong>${esc(r.budget)}</strong>. Prices and specifications vary by model and country.</p>${[['software','I have checked my course software and games against the exact laptop configuration'],['routine','I have compared weight, battery life and everyday performance for my routine'],['cost','I have checked the current price of the full configuration against my budget']].map(([k,t])=>`<label><input type="checkbox" name="check-${k}" data-check="${k}"${checks[k]?' checked':''}> ${t}</label>`).join('')}</section><details class="summary glass" id="answers"><summary>Review or change your answers${I.down}</summary><dl>${qs.map(q=>`<dt>${esc(q.title)}</dt><dd><span>${esc(ans(q))}</span><button class="change" type="button" data-q="${q.id}" aria-label="Change answer: ${esc(q.title)}">Change</button></dd>`).join('')}</dl></details><div class="actions"><button class="primary" id="edit" type="button">Change answers</button><button class="secondary" id="restart" type="button">Start over</button></div><p class="subtitle">This is a neutral, rule-based prototype, not a guarantee of compatibility or a recommendation of a specific model. Verify requirements with your university and software providers.</p></div>`;
+ app.querySelectorAll('[data-check]').forEach(c=>c.onchange=()=>{checks[c.dataset.check]=c.checked;save()});
+ app.querySelectorAll('.change').forEach(b=>b.onclick=()=>go(b.dataset.q,true));
+ document.getElementById('edit').onclick=()=>{const d=document.getElementById('answers');d.open=true;d.scrollIntoView({block:'start'});d.querySelector('summary').focus({preventScroll:true})};
+ document.getElementById('restart').onclick=reset;
+}
+function render(){CAR.unmount();if(view==='home')renderHome();else if(view==='result')renderResult();else renderQuestion()}
+
 // the highlight on a glass panel follows the pointer (mouse and pen only; off when the visitor asks for less motion)
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let frame=0;addEventListener('pointermove',e=>{if(e.pointerType==='touch'||frame)return;frame=requestAnimationFrame(()=>{frame=0;const g=e.target instanceof Element&&e.target.closest('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',Math.round(e.clientX-r.left)+'px');g.style.setProperty('--my',Math.round(e.clientY-r.top)+'px')}})},{passive:true})}
-render();
+load();normalise();try{history.replaceState({view,editing:false},'')}catch(e){}render();
 </script></body></html>
